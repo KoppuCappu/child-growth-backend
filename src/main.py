@@ -15,7 +15,7 @@ app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), 'sta
 app.config['SECRET_KEY'] = 'asdf#FGSgvasgf$5$WGT'
 
 # CORS設定（開発環境用）
-CORS(app, supports_credentials=True, origins=['http://localhost:3000', 'https://childgrow-sfrvkz.manus.space'])
+CORS(app, supports_credentials=True, origins=['http://localhost:3000', 'https://childgrow-sfrvkz.manus.space', 'https://nghki1cmn06d.manus.space'])
 
 app.register_blueprint(user_bp, url_prefix='/api')
 app.register_blueprint(auth_bp, url_prefix='/api/auth')
@@ -47,3 +47,4 @@ def serve(path):
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
+
