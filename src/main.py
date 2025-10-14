@@ -14,8 +14,17 @@ from src.routes.growth import growth_bp
 app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), 'static'))
 app.config['SECRET_KEY'] = 'asdf#FGSgvasgf$5$WGT'
 
-# CORS設定（開発環境用）
-CORS(app, supports_credentials=True, origins=['http://localhost:3000', 'https://childgrow-sfrvkz.manus.space', 'https://nghki1cmn06d.manus.space'])
+# セッション設定
+app.config['SESSION_COOKIE_SECURE'] = True  # HTTPS必須
+app.config['SESSION_COOKIE_HTTPONLY'] = True  # XSS対策
+app.config['SESSION_COOKIE_SAMESITE'] = 'None'  # クロスサイト対応
+
+# CORS設定（本番環境用）
+CORS(app, 
+     supports_credentials=True, 
+     origins=['http://localhost:3000', 'https://childgrow-sfrvkz.manus.space'],
+     allow_headers=['Content-Type', 'Authorization'],
+     methods=['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'])
 
 app.register_blueprint(user_bp, url_prefix='/api')
 app.register_blueprint(auth_bp, url_prefix='/api/auth')
@@ -47,4 +56,3 @@ def serve(path):
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
-
