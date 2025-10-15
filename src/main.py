@@ -7,9 +7,11 @@ from flask import Flask, send_from_directory
 from flask_cors import CORS
 from src.models.user import db
 from src.models.growth import GrowthRecord, Vaccination, DiaryEntry
+from src.models.child import Child
 from src.routes.user import user_bp
 from src.routes.auth import auth_bp
 from src.routes.growth import growth_bp
+from src.routes.child import child_bp
 
 app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), 'static'))
 app.config['SECRET_KEY'] = 'asdf#FGSgvasgf$5$WGT'
@@ -29,6 +31,7 @@ CORS(app,
 app.register_blueprint(user_bp, url_prefix='/api')
 app.register_blueprint(auth_bp, url_prefix='/api/auth')
 app.register_blueprint(growth_bp, url_prefix='/api')
+app.register_blueprint(child_bp, url_prefix='/api')
 
 # uncomment if you need to use database
 app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{os.path.join(os.path.dirname(__file__), 'database', 'app.db')}"
