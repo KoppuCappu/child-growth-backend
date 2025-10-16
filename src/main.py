@@ -3,7 +3,8 @@ import sys
 # DON'T CHANGE THIS !!!
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
-from flask import Flask, send_from_directory
+from flask import Flask, send_from_directory, session
+from flask_session import Session
 from flask_cors import CORS
 from src.models.user import db
 from src.models.growth import GrowthRecord, Vaccination, DiaryEntry
@@ -14,6 +15,13 @@ from src.routes.growth import growth_bp
 from src.routes.child import child_bp
 
 app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), 'static'))
+
+# Flask-Session設定
+app.config["SESSION_TYPE"] = "filesystem"
+app.config["SESSION_PERMANENT"] = False
+app.config["SESSION_USE_SIGNER"] = True
+app.config["SESSION_FILE_DIR"] = os.path.join(os.path.dirname(__file__), 'flask_session')
+Session(app)
 app.config['SECRET_KEY'] = 'asdf#FGSgvasgf$5$WGT'
 
 # セッション設定
