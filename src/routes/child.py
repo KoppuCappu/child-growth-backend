@@ -1,4 +1,7 @@
 from flask import Blueprint, request, jsonify, session
+import logging
+
+logging.basicConfig(level=logging.INFO)
 from src.models.user import db
 from src.models.child import Child
 from src.routes.auth import require_auth
@@ -29,10 +32,14 @@ def get_child():
 @child_bp.route('/child', methods=['POST'])
 @require_auth
 def create_child():
+    logging.info(f"create_child endpoint called")
+    logging.info(f"Request Headers: {request.headers}")
+    logging.info(f"Session data: {session}")
     """子供の基本情報を作成"""
     try:
-        user_id = session['user']['id']
+        user_id = session["user"]["id"]
         data = request.get_json()
+        logging.info(f"Request data: {data}")
         
         # 既存の子供情報があるかチェック
         existing_child = Child.query.filter_by(user_id=user_id).first()
@@ -113,4 +120,5 @@ def get_setup_status():
         })
         
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+                logging.error(f"Error in child_bp: {str(e)}", exc_info=True)
+        return jsonify({"error": str(e)}), 500
