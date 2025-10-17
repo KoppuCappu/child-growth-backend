@@ -58,6 +58,7 @@ def create_child():
         
         # 子供情報を作成
         child = Child.create_from_dict(data, user_id)
+        logging.info(f"Child object created: {child}")
         db.session.add(child)
         db.session.commit()
         
@@ -120,5 +121,5 @@ def get_setup_status():
         })
         
     except Exception as e:
-                logging.error(f"Error in child_bp: {str(e)}", exc_info=True)
+        logging.error(f"Error in get_setup_status: {str(e)}", exc_info=True)
         return jsonify({"error": str(e)}), 500

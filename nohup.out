@@ -1,8 +1,11 @@
 nohup: ignoring input
-Traceback (most recent call last):
-  File "/home/ubuntu/child-growth-backend/src/main.py", line 14, in <module>
-    from src.routes.child import child_bp
-  File "/home/ubuntu/child-growth-backend/src/routes/child.py", line 124
-    return jsonify({"error": str(e)}), 500
-                                          ^
-IndentationError: unindent does not match any outer indentation level
+ * Serving Flask app 'main'
+ * Debug mode: on
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://169.254.0.21:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug: * Restarting with stat
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 962-427-488
